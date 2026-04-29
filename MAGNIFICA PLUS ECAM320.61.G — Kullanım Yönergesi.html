@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<!-- saved from url=(0063)file:///Users/emreimren/Downloads/kahve_makinesi_yonergesi.html -->
+<html lang="tr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAGNIFICA PLUS ECAM320.61.G — Kullanım Yönergesi</title>
+<link href="./MAGNIFICA PLUS ECAM320.61.G — Kullanım Yönergesi_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --espresso: #1a0a00;
+    --crema: #c8832a;
+    --crema-light: #e8b96a;
+    --foam: #f5ede0;
+    --foam-deep: #ede0cc;
+    --steam: #faf6f0;
+    --text-dark: #1a0a00;
+    --text-mid: #4a3520;
+    --text-soft: #7a6045;
+    --white: #ffffff;
+    --warn-bg: #fff8ec;
+    --warn-border: #c8832a;
+    --info-bg: #f0f4f8;
+    --info-border: #5b8db8;
+    --danger-bg: #fdf0f0;
+    --danger-border: #c0392b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--steam);
+    color: var(--text-dark);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--espresso);
+    color: var(--white);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--crema), var(--crema-light), var(--crema));
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 32px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-tag {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--crema);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .header-subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+
+  .header-deco {
+    position: absolute;
+    right: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 110px;
+    opacity: 0.06;
+    font-family: 'DM Serif Display', serif;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* ── NAV / TOC ── */
+  .toc-bar {
+    background: var(--foam-deep);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(6px);
+  }
+
+  .toc-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .toc-inner::-webkit-scrollbar { display: none; }
+
+  .toc-link {
+    display: block;
+    padding: 13px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-soft);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .toc-link:hover {
+    color: var(--crema);
+    border-bottom-color: var(--crema);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 56px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.10s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.20s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+  .section:nth-child(6) { animation-delay: 0.30s; }
+  .section:nth-child(7) { animation-delay: 0.35s; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--foam-deep);
+  }
+
+  .section-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 13px;
+    color: var(--crema);
+    min-width: 24px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--espresso);
+    line-height: 1.2;
+  }
+
+  .subsection-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--crema);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    color: var(--text-mid);
+    margin-bottom: 12px;
+  }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    border-left: 4px solid;
+    position: relative;
+  }
+
+  .callout-warn {
+    background: var(--warn-bg);
+    border-color: var(--crema);
+  }
+
+  .callout-info {
+    background: var(--info-bg);
+    border-color: var(--info-border);
+  }
+
+  .callout-danger {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+  }
+
+  .callout-icon {
+    font-size: 16px;
+    margin-right: 6px;
+  }
+
+  .callout-title {
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .callout-warn .callout-title { color: #7a4a00; }
+  .callout-info .callout-title { color: #1a3f5c; }
+  .callout-danger .callout-title { color: #8b1a1a; }
+
+  .callout ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .callout li {
+    color: var(--text-mid);
+    margin-bottom: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .callout li:last-child { margin-bottom: 0; }
+
+  .callout li strong { color: var(--text-dark); }
+
+  /* ── STEPS ── */
+  .steps {
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 16px 0;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--white);
+    border: 1px solid var(--foam-deep);
+    border-radius: 6px;
+    transition: box-shadow 0.2s;
+  }
+
+  .step:hover {
+    box-shadow: 0 2px 12px rgba(26,10,0,0.07);
+  }
+
+  .step-num {
+    counter-increment: step;
+    min-width: 28px;
+    height: 28px;
+    background: var(--espresso);
+    color: var(--crema-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'DM Serif Display', serif;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step-text {
+    color: var(--text-mid);
+    font-size: 14px;
+    line-height: 1.6;
+    padding-top: 4px;
+  }
+
+  /* ── BULLET LIST ── */
+  .bullet-list {
+    list-style: none;
+    margin: 12px 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .bullet-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .bullet-list li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--crema);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  /* ── DRINKS GRID ── */
+  .drinks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .drink-card {
+    background: var(--white);
+    border: 1px solid var(--foam-deep);
+    border-radius: 8px;
+    padding: 16px 12px;
+    text-align: center;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .drink-card:hover {
+    border-color: var(--crema);
+    box-shadow: 0 3px 14px rgba(200,131,42,0.12);
+    transform: translateY(-2px);
+  }
+
+  .drink-icon { font-size: 26px; margin-bottom: 8px; display: block; }
+
+  .drink-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+
+  .drink-note {
+    font-size: 10px;
+    color: var(--text-soft);
+    margin-top: 3px;
+  }
+
+  /* ── PROBLEM TABLE ── */
+  .problem-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 16px;
+  }
+
+  .problem-table th {
+    background: var(--espresso);
+    color: var(--crema-light);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 12px 16px;
+    text-align: left;
+  }
+
+  .problem-table th:first-child { border-radius: 6px 0 0 0; }
+  .problem-table th:last-child  { border-radius: 0 6px 0 0; }
+
+  .problem-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--foam-deep);
+    color: var(--text-mid);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .problem-table tr:nth-child(even) td { background: var(--foam); }
+  .problem-table tr:last-child td { border-bottom: none; }
+
+  .problem-table td:first-child { font-weight: 500; color: var(--text-dark); }
+
+  .problem-table tbody tr:hover td {
+    background: #fdf5e8;
+  }
+
+  /* ── CLEANING SCHEDULE ── */
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .schedule-card {
+    background: var(--white);
+    border: 1px solid var(--foam-deep);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .schedule-card-head {
+    background: var(--espresso);
+    color: var(--crema-light);
+    padding: 12px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .schedule-card-body {
+    padding: 14px 16px;
+  }
+
+  .schedule-card-body li {
+    font-size: 13px;
+    color: var(--text-mid);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--foam-deep);
+    list-style: none;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+  }
+
+  .schedule-card-body li:last-child { border-bottom: none; }
+
+  .schedule-card-body li::before {
+    content: '✓';
+    color: var(--crema);
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--espresso);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 24px 32px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    border-top: 3px solid var(--crema);
+  }
+
+  .site-footer strong { color: var(--crema); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .header-inner { padding: 32px 20px 28px; }
+    .toc-inner { padding: 0 20px; }
+    .main { padding: 32px 20px 60px; }
+    .header-deco { display: none; }
+    .schedule-grid { grid-template-columns: 1fr; }
+    .problem-table { font-size: 13px; }
+    .problem-table th, .problem-table td { padding: 10px 12px; }
+  }
+
+  @media print {
+    .toc-bar { display: none; }
+    .section { animation: none; page-break-inside: avoid; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-tag">Ar-Ge Merkezi · Kullanım Yönergesi</div>
+    <h1 class="header-title">MAGNIFICA PLUS<br>ECAM320.61.G</h1>
+    <p class="header-subtitle">Tam Otomatik Espresso Makinesi &nbsp;·&nbsp; Tüm personel bu yönergeyi okumakla yükümlüdür</p>
+  </div>
+  <div class="header-deco">☕</div>
+</header>
+
+<!-- ── STICKY NAV ── -->
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <a class="toc-link" href="file:///Users/emreimren/Downloads/kahve_makinesi_yonergesi.html#genel" style="border-bottom-color: var(--crema);">Genel Bilgi</a>
+    <a class="toc-link" href="file:///Users/emreimren/Downloads/kahve_makinesi_yonergesi.html#kahve" style="border-bottom-color: var(--crema);">Kahve Yapımı</a>
+    <a class="toc-link" href="file:///Users/emreimren/Downloads/kahve_makinesi_yonergesi.html#sut" style="border-bottom-color: var(--crema);">Süt Haznesi</a>
+    <a class="toc-link" href="file:///Users/emreimren/Downloads/kahve_makinesi_yonergesi.html#atik" style="border-bottom-color: var(--crema);">Kahve Atığı</a>
+    <a class="toc-link" href="file:///Users/emreimren/Downloads/kahve_makinesi_yonergesi.html#temizlik" style="border-bottom-color: var(--crema);">Temizlik</a>
+    <a class="toc-link" href="file:///Users/emreimren/Downloads/kahve_makinesi_yonergesi.html#sorun" style="border-bottom-color: var(--crema);">Sorun Giderme</a>
+    <a class="toc-link" href="file:///Users/emreimren/Downloads/kahve_makinesi_yonergesi.html#guvenlik" style="color: var(--crema); border-bottom-color: var(--crema);">Güvenlik</a>
+  </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+  <!-- 1. GENEL BİLGİ -->
+  <section class="section" id="genel">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Genel Bilgi</h2>
+    </div>
+    <p>De'Longhi MAGNIFICA PLUS ECAM320.61.G, ofisimize temin edilmiş tam otomatik espresso makinesidir. Makine; öğütme, demleme ve süt köpürtme işlemlerini entegre olarak gerçekleştirmektedir. Cihazın verimli ve uzun ömürlü kullanılabilmesi için bu yönerge eksiksiz uygulanmalıdır.</p>
+    <p>Su haznesi kapasitesi <strong>1,8 litredir</strong>. Kahve çekirdeği haznesi yaklaşık <strong>250 g</strong> çekirdek alabilmektedir.</p>
+  </section>
+
+  <!-- 2. KAHVE YAPIMI -->
+  <section class="section" id="kahve">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Kahve Yapımı – Temel Kullanım</h2>
+    </div>
+
+    <p class="subsection-title">İlk Çalıştırma</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text">Makinenin fişini takın ve güç düğmesine basın.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Su haznesinin dolu olduğunu kontrol edin (maks. 1,8 L).</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Makine ısınma sürecini tamamlayana kadar bekleyin — ekranda hazır durumu görünür.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">İstediğiniz içecek seçeneğini tuş takımından seçin.</div></div>
+    </div>
+
+    <p class="subsection-title">İçecek Seçenekleri</p>
+    <div class="drinks-grid">
+      <div class="drink-card"><span class="drink-icon">☕</span><div class="drink-name">Espresso</div></div>
+      <div class="drink-card"><span class="drink-icon">☕</span><div class="drink-name">Çift Espresso</div></div>
+      <div class="drink-card"><span class="drink-icon">🍵</span><div class="drink-name">Lungo</div></div>
+      <div class="drink-card"><span class="drink-icon">🫖</span><div class="drink-name">Americano</div></div>
+      <div class="drink-card"><span class="drink-icon">🥛</span><div class="drink-name">Cappuccino</div><div class="drink-note">Süt haznesi gerekli</div></div>
+      <div class="drink-card"><span class="drink-icon">🥛</span><div class="drink-name">Latte Macchiato</div><div class="drink-note">Süt haznesi gerekli</div></div>
+    </div>
+
+    <p class="subsection-title">Öğütme &amp; Yoğunluk Ayarı</p>
+    <p>Makine üzerindeki öğütme kadranı <strong>1 (en ince)</strong> ile <strong>7 (en kaba)</strong> arasında ayarlanabilir. Varsayılan ayar <strong>4</strong> olarak bırakılmıştır; değiştirilmesi önerilmez. Kahve yoğunluğu ve miktar her içecek için ayrı ayrı kaydedilebilir.</p>
+  </section>
+
+  <!-- 3. SÜT HAZNESİ -->
+  <section class="section" id="sut">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Süt Haznesi Kullanımı</h2>
+    </div>
+    <p>Süt haznesi; cappuccino, latte macchiato ve benzeri sütlü içecekler için kullanılmaktadır. Süt ürünleri bakteri üremesine karşı hassas olduğundan haznenin kullanımı ve muhafazası titizlikle yapılmalıdır.</p>
+
+    <div class="callout callout-warn">
+      <div class="callout-title"><span class="callout-icon">⚠️</span> Önemli — Süt Haznesi Muhafaza Kuralı</div>
+      <ul>
+        <li><strong>Süt haznesi kullanıldıktan sonra derhal buzdolabına kaldırılmalıdır.</strong></li>
+        <li>Hazne oda sıcaklığında bekletilmemelidir; bu durum süt bozulmasına ve hijyen sorunlarına yol açar.</li>
+        <li>Buzdolabından çıkarılan hazne, kullanım öncesinde hafifçe sallanarak sütün karışması sağlanmalıdır.</li>
+      </ul>
+    </div>
+
+    <p class="subsection-title">Kullanım Adımları</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text">Buzdolabından süt haznesini çıkarın.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Hazneyi makinenin sol tarafındaki yuvaya takın.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">İstediğiniz sütlü içeceği (cappuccino, latte vb.) seçin.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">İçecek hazırlandıktan sonra hazneyi makineden ayırın.</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Hazneyi hemen buzdolabına geri kaldırın.</strong></div></div>
+    </div>
+
+    <p class="subsection-title">Dolum Kuralları</p>
+    <ul class="bullet-list">
+      <li>Hazne yalnızca <strong>MAX çizgisine</strong> kadar doldurulmalıdır; bu çizgi aşılmamalıdır.</li>
+      <li>Hazneye yalnızca tam yağlı ya da yarım yağlı süt konulmalıdır (alternatif sütler için yönetim onayı gerekir).</li>
+      <li>Hazne içindeki süt mümkün olduğunca aynı gün içinde tüketilmelidir.</li>
+      <li>Hazneyi 48 saatten uzun süre dolu bırakmaktan kaçınılmalıdır.</li>
+    </ul>
+  </section>
+
+  <!-- 4. KAHVE ATIĞI -->
+  <section class="section" id="atik">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Çekilmiş Kahve Atığı</h2>
+    </div>
+    <p>Makine her demleme döngüsünün ardından kullanılmış kahve telvesini iç atık çekmecesine otomatik olarak bırakmaktadır.</p>
+
+    <div class="callout callout-info">
+      <div class="callout-title"><span class="callout-icon">ℹ️</span> Kahve Atığı Boşaltma Kuralı</div>
+      <ul>
+        <li>Ekranda <strong>"Posa Haznesi Dolu"</strong> uyarısı belirdiğinde ya da günlük kullanım sonunda posa haznesi çöp kutusuna boşaltılmalıdır.</li>
+        <li>Haznedeki ıslak posa uzun süre bekletilirse koku ve küf oluşumuna neden olabilir.</li>
+        <li>Boşaltma işlemi bittikten sonra hazne yerine takılmadan makine çalıştırılmamalıdır.</li>
+      </ul>
+    </div>
+
+    <p class="subsection-title">Boşaltma Adımları</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text">Makinenin servis kapısını açın ve posa haznesini dışarı çıkarın.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Hazneyi çöp kutusunun üzerine tutarak içeriği boşaltın.</strong></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Haznenin içini kuru bir bezle silin. Yıkama gerekiyorsa Merkez Ofis Mutfağı'na gidin (bkz. Bölüm 5).</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Hazneyi yerine takın ve kapıyı kapatın.</div></div>
+    </div>
+  </section>
+
+  <!-- 5. TEMİZLİK -->
+  <section class="section" id="temizlik">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Temizlik ve Bakım</h2>
+    </div>
+
+    <div class="callout callout-danger">
+      <div class="callout-title"><span class="callout-icon">📍</span> Ar-Ge Merkezi'ne Özel Uygulama</div>
+      <ul>
+        <li><strong>Ar-Ge Merkezi'nde mutfak bulunmadığından, yıkanması gereken tüm parçalar Merkez Ofis Mutfağı'na götürülmelidir.</strong></li>
+        <li>Parçalar temizlendikten sonra kurumaya bırakılmalı, ardından Ar-Ge Merkezi'ne geri getirilmelidir.</li>
+      </ul>
+    </div>
+
+    <p class="subsection-title">Temizlik Takvimi</p>
+    <div class="schedule-grid">
+      <div class="schedule-card">
+        <div class="schedule-card-head">Günlük</div>
+        <ul class="schedule-card-body">
+          <li>Damla tepsisini Merkez Ofis Mutfağı'nda yıka</li>
+          <li>Süt haznesini ılık suyla yıka ve durula</li>
+          <li>Posa haznesini çöpe boşalt</li>
+          <li>Dış yüzeyi nemli bezle sil</li>
+        </ul>
+      </div>
+      <div class="schedule-card">
+        <div class="schedule-card-head">Haftalık</div>
+        <ul class="schedule-card-body">
+          <li>Su haznesini Merkez Ofis Mutfağı'nda yıka, yeniden doldur</li>
+          <li>Demleme grubunu ılık suyla yıka (deterjan kullanma)</li>
+          <li>Makine ekranından "Rinse" programını çalıştır</li>
+        </ul>
+      </div>
+      <div class="schedule-card">
+        <div class="schedule-card-head">Periyodik</div>
+        <ul class="schedule-card-body">
+          <li>Kireç çözme — ekran uyarısında</li>
+          <li>Yağ çözme (Clean) — ekran uyarısında</li>
+          <li>Su filtresi değişimi — her 2 ayda bir</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="subsection-title">Parçaların Merkez Ofis Mutfağı'na Taşınması</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text">Temizlenecek parçaları (damla tepsisi, posa haznesi, su haznesi, demleme grubu) makineden çıkarın.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Parçaları bir taşıma kabına koyun ve <strong>Merkez Ofis Mutfağı'na</strong> götürün.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Parçaları ılık suyla yıkayın. Deterjan yalnızca damla tepsisi ve su haznesi için; <strong>demleme grubu için deterjan kullanmayın.</strong></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Parçaları durulayın ve temiz bir bezle ya da rafta kurumaya bırakın.</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text">Tamamen kuruyan parçaları Ar-Ge Merkezi'ne getirerek makinenin yerine takın.</div></div>
+    </div>
+  </section>
+
+  <!-- 6. SORUN GİDERME -->
+  <section class="section" id="sorun">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Sık Karşılaşılan Sorunlar</h2>
+    </div>
+    <table class="problem-table">
+      <thead>
+        <tr>
+          <th>Belirti</th>
+          <th>Olası Neden</th>
+          <th>Yapılacak İşlem</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Kahve çıkmıyor</td>
+          <td>Kahve haznesi boş</td>
+          <td>Kahve çekirdeklerini hazneye ekleyin</td>
+        </tr>
+        <tr>
+          <td>Posa haznesi dolu uyarısı</td>
+          <td>Hazne kapasiteye ulaştı</td>
+          <td>Hazneyi çıkarıp çöp kutusuna boşaltın</td>
+        </tr>
+        <tr>
+          <td>Köpük oluşmuyor</td>
+          <td>Süt haznesi boş veya takılı değil</td>
+          <td>Hazneyi doldurun ve yerine takın</td>
+        </tr>
+        <tr>
+          <td>Kireç çözme uyarısı</td>
+          <td>Periyodik bakım zamanı geldi</td>
+          <td>Kireç çözme programını başlatın</td>
+        </tr>
+        <tr>
+          <td>Makine çalışmıyor</td>
+          <td>Su haznesi boş</td>
+          <td>Su haznesini temiz suyla doldurun</td>
+        </tr>
+        <tr>
+          <td>Kahve soğuk geliyor</td>
+          <td>Ön ısıtma tamamlanmadı</td>
+          <td>Makine hazır uyarısını bekleyin</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 7. GÜVENLİK -->
+  <section class="section" id="guvenlik">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Güvenlik ve Genel Kurallar</h2>
+    </div>
+    <ul class="bullet-list">
+      <li>Makineyi yalnızca kahve hazırlama amacıyla kullanın.</li>
+      <li>Makinenin üzerine herhangi bir nesne bırakmayın.</li>
+      <li>Buhar çıkışına elinizi yaklaştırmayın; <strong>yanma riski</strong> bulunmaktadır.</li>
+      <li>Uzun süre kullanılmayacaksa (hafta sonu, tatil vb.) makinenin fişini çekin.</li>
+      <li>Herhangi bir arıza ya da anormal durum fark edildiğinde makineyi kullanmayı bırakın ve idareye bildirin.</li>
+      <li>Makine çocukların erişemeyeceği bir alanda konumlandırılmıştır; bu konum değiştirilmemelidir.</li>
+    </ul>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <strong>MAGNIFICA PLUS ECAM320.61.G</strong> &nbsp;·&nbsp; Ar-Ge Merkezi Kullanım Yönergesi &nbsp;·&nbsp; Yönetim tarafından hazırlanmıştır
+</footer>
+
+<script>
+  // Smooth scroll for nav links
+  document.querySelectorAll('.toc-link').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('.section');
+  const links = document.querySelectorAll('.toc-link');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.style.color = '');
+        const id = entry.target.getAttribute('id');
+        const active = document.querySelector(`.toc-link[href="#${id}"]`);
+        if (active) { active.style.color = 'var(--crema)'; active.style.borderBottomColor = 'var(--crema)'; }
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+
+
+</body></html>
